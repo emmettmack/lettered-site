@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function(){var v='4a920ef-1796956069';fetch('/version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==v){var u=new URL(location.href);u.searchParams.set('v',t);location.replace(u.toString())}}).catch(function(){})})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lettered · A private room for athletes.</title>
+<meta name="description" content="A private room for athletes. By application or invitation.">
+<meta name="theme-color" content="#EDE5D5" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#2B2620" media="(prefers-color-scheme:dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Lettered">
+<meta property="og:description" content="A private room for athletes.">
+<meta property="og:url" content="https://letteredclub.com/">
+<meta property="og:image" content="https://letteredclub.com/icon.png">
+<link rel="icon" href="/torch.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#EDE5D5;--night2:#F6F1E5;--night3:#C6BBA3;--bone:#1D1A14;--ash:#6D6454;--smoke:#968B75;--torch:#9E2018}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--night) url(/paper.png) repeat;background-size:340px;color:var(--bone);font:400 17px/1.6 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px max(24px,4vw)}
+.mark{font:italic 500 28px 'Bodoni Moda',Georgia,serif;letter-spacing:-.2px;text-decoration:none}
+.signin{font-size:15px;color:var(--ash);text-decoration:none}
+.signin:hover{color:var(--bone)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 56px}
+.torch{width:clamp(96px,16vw,150px);height:auto;margin-bottom:28px}
+h1{margin:0;font:italic 500 clamp(42px,8vw,82px)/1.08 'Bodoni Moda',Georgia,serif;letter-spacing:-1.6px;max-width:12ch}
+.sub{margin:22px 0 0;color:var(--ash);font-size:clamp(16px,2.2vw,19px)}
+.cta{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 56px;border-radius:28px;background:var(--bone);color:var(--night);font-weight:600;font-size:16px;text-decoration:none;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.quiet{font-size:14px;color:var(--ash);text-decoration:none}
+.quiet:hover{color:var(--bone)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:880px;width:100%;margin:72px auto 0;border-top:1px solid var(--night3);text-align:left}
+.facts div{padding:24px 24px 0 0}
+.facts b{display:block;font:500 12px 'Hanken Grotesk',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--ash);margin-bottom:8px}
+.facts span{color:var(--bone);font-size:16px;line-height:1.5}
+footer{padding:24px max(24px,4vw) 32px;font-size:13px;color:var(--smoke);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+footer a{color:var(--ash);text-decoration:none}footer a:hover{color:var(--bone)}
+
+.dev{position:fixed;right:20px;bottom:14px;background:none;border:0;padding:6px;font:400 12px 'Hanken Grotesk',system-ui,sans-serif;color:var(--smoke);cursor:pointer;z-index:5}
+.dev:hover{color:var(--ash)}
+.scrim{position:fixed;inset:0;background:rgba(12,12,11,.72);display:none;align-items:center;justify-content:center;padding:24px;z-index:10}
+.scrim.on{display:flex}
+.card{width:100%;max-width:340px;background:var(--night2);border:1px solid var(--night3);border-radius:24px;padding:28px}
+.card h2{margin:0;font:italic 500 28px/1.15 'Bodoni Moda',Georgia,serif;letter-spacing:-.4px}
+.card input{display:block;width:100%;margin-top:22px;background:none;border:0;border-bottom:1px solid var(--night3);color:var(--bone);font:400 16px 'Hanken Grotesk',sans-serif;padding:8px 0;outline:none}
+.card input.bad{border-bottom-color:var(--torch)}
+.card .err{height:20px;margin-top:8px;font-size:13px;line-height:20px;color:var(--torch)}
+.card .go{display:block;width:100%;height:52px;margin-top:12px;border:0;border-radius:26px;background:var(--bone);color:var(--night);font:600 16px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.card .cancel{display:block;margin:18px auto 0;background:none;border:0;color:var(--ash);font:400 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
+@media (max-width:640px){
+  header{padding-top:20px}
+  .facts{grid-template-columns:1fr;margin-top:48px}
+  .facts div{padding:18px 0;border-bottom:1px solid var(--night3)}
+  .facts div:last-child{border-bottom:0}
+  .btn{width:100%;max-width:340px}
+}
+@media (prefers-color-scheme:dark){:root{--night:#2B2620;--night2:#352F27;--night3:#4C4437;--bone:#EFE8DA;--ash:#B5AB97;--smoke:#857B69;--torch:#E2574A}body{background-image:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="/">Lettered</a>
+</header>
+<main>
+  <img class="torch" src="/torch.svg" alt="" width="150" height="150">
+  <h1>A private room for athletes.</h1>
+  <p class="sub">By application or invitation. Nothing here is public.</p>
+  <div class="cta">
+    <a class="btn" href="/app/">Open Lettered</a>
+  </div>
+  <div class="facts">
+    <div><b>For athletes</b><span>Olympians, pros and college athletes.</span></div>
+    <div><b>Private</b><span>No public member list. No screenshots.</span></div>
+    <div><b>Los Angeles</b><span>Opening there first.</span></div>
+  </div>
+</main>
+<footer>
+  <span>Lettered</span>
+  <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="mailto:hello@letteredclub.com">hello@letteredclub.com</a><a href="/review/" rel="nofollow">The desk</a>
+</footer>
+<button class="dev" id="dev" type="button">Developer Demo</button>
+<div class="scrim" id="scrim"><form class="card" id="dform" autocomplete="off">
+  <h2>Developer demo</h2>
+  <input id="dpw" type="password" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <div class="err" id="derr" role="alert"></div>
+  <button class="go" type="submit">Open</button>
+  <button class="cancel" id="dcancel" type="button">Cancel</button>
+</form></div>
+</body>
+</html>

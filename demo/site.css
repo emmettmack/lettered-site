@@ -1,0 +1,16 @@
+:root{--night:#EDE5D5;--night2:#F6F1E5;--night3:#C6BBA3;--bone:#1D1A14;--ash:#6D6454;--smoke:#968B75;--torch:#9E2018}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night) url(/paper.png) repeat;background-size:340px;color:var(--bone);font:400 17px/1.65 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:72px 24px 96px}
+a.mark{font:italic 500 28px 'Bodoni Moda',Georgia,serif;color:var(--bone);text-decoration:none;letter-spacing:-.2px}
+h1{font:italic 500 clamp(38px,8vw,54px)/1.1 'Bodoni Moda',Georgia,serif;letter-spacing:-.8px;margin:56px 0 12px}
+h2{font:500 13px 'Hanken Grotesk',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--ash);margin:44px 0 10px}
+p,li{color:var(--bone)}
+p.muted,.muted{color:var(--ash)}
+ul{padding-left:20px}li{margin:6px 0}
+a{color:var(--bone);text-underline-offset:3px;text-decoration-color:var(--smoke)}
+a:hover{text-decoration-color:var(--bone)}
+hr{border:0;border-top:1px solid var(--night3);margin:56px 0 24px}
+footer{font-size:14px;color:var(--smoke)}footer a{color:var(--ash)}
+@media (prefers-color-scheme:dark){:root{--night:#2B2620;--night2:#352F27;--night3:#4C4437;--bone:#EFE8DA;--ash:#B5AB97;--smoke:#857B69;--torch:#E2574A}body{background-image:none}}

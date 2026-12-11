@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://pexjmvvhdzierqzvdeki.supabase.co; img-src 'self' https://pexjmvvhdzierqzvdeki.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Lettered</title>
+<link rel="icon" href="/torch.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+main{max-width:720px;padding-top:36px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:40px 0 8px}
+[hidden]{display:none!important}
+input{display:block;width:100%;max-width:360px;margin:28px 0;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--night3);border-radius:0;color:var(--bone);font:400 19px 'Hanken Grotesk',sans-serif;outline:none}
+input:focus{border-bottom-color:var(--bone)}
+button{font:600 15px 'Hanken Grotesk',sans-serif;height:48px;padding:0 32px;border-radius:24px;border:1px solid var(--bone);background:var(--bone);color:var(--night);cursor:pointer}
+button.line{background:none;color:var(--bone);border-color:var(--night3)}
+button.text{background:none;border:0;color:var(--ash);padding:0;height:auto;font-weight:500}
+button.text[aria-current=true]{color:var(--bone);text-decoration:underline;text-underline-offset:5px}
+button:disabled{opacity:.4;cursor:default}
+nav{display:flex;gap:24px;margin:20px 0 8px}
+#note{color:var(--torch);min-height:1.65em}
+article{border-top:1px solid var(--night3);padding:0}
+article:last-child{border-bottom:1px solid var(--night3)}
+div.line{display:flex;align-items:center;gap:8px}
+button.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:1;min-width:0;height:auto;padding:14px 0;border:0;border-radius:0;background:none;color:var(--bone);font:500 17px 'Hanken Grotesk',sans-serif;text-align:left}
+button.row .who{display:flex;flex-direction:column;gap:3px;min-width:0}
+button.row .who b{font-weight:500}
+button.row .who small{color:var(--ash);font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.row:hover .who b{text-decoration:underline;text-underline-offset:4px}
+button.row .when{color:var(--ash);font-size:14px;font-weight:400;white-space:nowrap}
+.quick{display:flex;gap:8px}
+button.mark{width:36px;height:36px;padding:0;border-radius:50%;background:none;color:var(--bone);border:1px solid var(--night3);font-size:16px;line-height:1}
+button.mark:hover{background:var(--bone);color:var(--night);border-color:var(--bone)}
+.more{padding:6px 0 34px}
+p.flag{border:1px solid var(--torch);color:var(--torch);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:14px}
+.del{margin-top:26px}
+.delform{margin-top:12px}
+.delform input[type=text],.delform input:not([type]){margin:10px 0}
+.ban{display:flex;align-items:center;gap:8px;color:var(--ash);font-size:14px;margin:6px 0 16px}
+.ban input{display:inline;width:auto;margin:0}
+.chat{margin:0 0 22px;padding:12px 14px;border:1px solid var(--night3);border-radius:12px;font-size:14px}
+.chat p{margin:4px 0;color:var(--ash)}
+.chat p.theirs{color:var(--bone)}
+#find{max-width:none;margin:22px 0 6px;font-size:17px}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.photos img{height:340px;width:255px;flex:none;object-fit:cover;border-radius:18px;scroll-snap-align:start;background:var(--night3)}
+article h2{font:500 32px 'Bodoni Moda',Georgia,serif;text-transform:none;letter-spacing:-.6px;color:var(--bone);margin:20px 0 4px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 16px;margin:16px 0 22px;font-size:15px}
+dt{color:var(--ash)}dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+</style>
+</head>
+<body>
+<main>
+<header><a class="mark" href="/">Lettered</a><button class="text" id="out" hidden>Sign out</button></header>
+
+<section id="gate" hidden>
+<h1>The desk.</h1>
+<form id="unlock" novalidate>
+<input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+<button>Enter</button>
+</form>
+</section>
+
+<section id="door" hidden>
+<h1>The desk.</h1>
+<form id="signin" novalidate>
+<input id="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+<input id="code" inputmode="numeric" placeholder="Code from your email" autocomplete="one-time-code" aria-label="Code" hidden>
+<button id="go">Send code</button>
+</form>
+</section>
+
+<section id="desk" hidden>
+<h1>Applications.</h1>
+<nav>
+<button class="text" data-status="received">Waiting</button>
+<button class="text" data-status="accepted">Accepted</button>
+<button class="text" data-status="rejected">Rejected</button>
+<button class="text" data-status="deleted">Deleted</button>
+<button class="text" data-status="reports">Reports</button>
+</nav>
+<input id="find" type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off">
+<div id="list"></div>
+</section>
+
+<p id="note" role="status"></p>
+</main>
+<script src="review.js"></script>
+</body>
+</html>
