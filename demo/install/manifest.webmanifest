@@ -1,0 +1,10 @@
+{
+  "name": "Lettered",
+  "short_name": "Lettered",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#EDE5D5",
+  "theme_color": "#EDE5D5",
+  "icons": [{ "src": "/app/install/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
